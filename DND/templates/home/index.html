@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JoesDojo | Table Top Arts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-dojo-red { background-color: #e63946; }
+        .text-dojo-red { color: #e63946; }
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1614102073832-030967418971?auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+
+    <nav class="bg-black border-b border-gray-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-4">
+			<img class="h-12 w-12 rounded-full border-2 border-dojo-red" src="{% static 'images/joesdojologo.jpg' %}" alt="JoesDojo Logo">
+                    <span class="text-2xl font-bold tracking-tighter uppercase">Joes<span class="text-dojo-red">Dojo</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 text-sm font-medium uppercase tracking-widest">
+                        <a href="#" class="hover:text-dojo-red transition">Adventures</a>
+			<div class="relative group">
+    				<button class="flex items-center hover:text-dojo-red transition py-7 text-sm font-medium uppercase tracking-widest outline-none">
+        				Puzzles
+        				<svg class="ml-1 w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+            					<path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+        				</svg>
+    				</button>
+
+    				<div class="absolute left-0 w-48 bg-black border border-gray-800 rounded-b shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+        				<div class="py-2">
+            					<a href="{% url 'powerLevel' %}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-900 hover:text-dojo-red transition">
+                					Power Level
+            					</button>
+        				</div>
+    				</div>
+			</div>
+                        <a href="#" class="hover:text-dojo-red transition">Resources</a>
+                        <a href="#" class="bg-dojo-red text-white px-4 py-2 rounded shadow-lg hover:bg-red-700 transition">Join the Dojo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-gradient py-24 px-6 text-center border-b-4 border-dojo-red">
+        <div class="max-w-4xl mx-auto">
+		<img src="{% static 'images/joesdojologo.jpg' %}" alt="JoesDojo" class="w-64 h-64 mx-auto mb-8 rounded-full shadow-2xl border-4 border-gray-800">
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-4 uppercase italic">Master the Craft</h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10">
+                Premium adventures, mechanical puzzles, and logic-driven tabletop arts for the modern Dungeon Master.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="#latest" class="bg-white text-black px-8 py-3 font-bold uppercase hover:bg-gray-200 transition">Latest Loot</a>
+                <a href="#" class="border-2 border-white px-8 py-3 font-bold uppercase hover:bg-white hover:text-black transition">The Vault</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="latest" class="max-w-7xl mx-auto px-4 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="bg-gray-800 border border-gray-700 overflow-hidden hover:border-dojo-red transition group">
+                <div class="h-48 bg-gray-700 flex items-center justify-center">
+                    <span class="text-gray-500 uppercase font-bold">Map Preview</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-dojo-red">New One-Shot Release</h3>
+                    <p class="text-gray-400 text-sm mb-4">Explore high-stakes mechanics and intricate level design in our newest D&D adventure.</p>
+                    <a href="#" class="text-dojo-red font-bold text-xs uppercase tracking-widest">View Module &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 border border-gray-700 overflow-hidden hover:border-dojo-red transition group">
+                <div class="h-48 bg-gray-700 flex items-center justify-center">
+                    <span class="text-gray-500 uppercase font-bold">Logic Hardware</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-dojo-red">Mechanical Puzzles</h3>
+                    <p class="text-gray-400 text-sm mb-4">Integrate 3D-printed components and RFID logic into your physical game room.</p>
+                    <a href="#" class="text-dojo-red font-bold text-xs uppercase tracking-widest">See Designs &rarr;</a>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 border border-gray-700 overflow-hidden hover:border-dojo-red transition group">
+                <div class="h-48 bg-gray-700 flex items-center justify-center">
+                    <span class="text-gray-500 uppercase font-bold">DM Tools</span>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-dojo-red">Technical Resources</h3>
+                    <p class="text-gray-400 text-sm mb-4">Download YAML configs and logic gate blueprints to level up your campaign automation.</p>
+                    <a href="#" class="text-dojo-red font-bold text-xs uppercase tracking-widest">Browse Docs &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-black py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 text-sm uppercase tracking-widest">
+                &copy; 2026 JoesDojo.ninja | Table Top Arts
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

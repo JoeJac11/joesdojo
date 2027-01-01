@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Level | JoesDojo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-dojo-red { background-color: #e63946; }
+        .text-dojo-red { color: #e63946; }
+        .border-dojo-red { border-color: #e63946; }
+        
+        /* Custom Slot Styles to match the Dojo theme */
+        .slot-dot {
+            width: 24px;
+            height: 24px;
+            background-color: #e63946;
+            border-radius: 50%;
+            opacity: 0.15;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slot-dot.active {
+            opacity: 1;
+            box-shadow: 0 0 15px #e63946, 0 0 5px #ffffff;
+            border-color: white;
+        }
+        
+        /* Animated progress bar pattern */
+        .progress-animate {
+            background-image: linear-gradient(45deg, rgba(255,255,255,.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.15) 50%, rgba(255,255,255,.15) 75%, transparent 75%, transparent);
+            background-size: 1rem 1rem;
+            animation: progress-bar-stripes 1s linear infinite;
+        }
+
+        @keyframes progress-bar-stripes {
+            from { background-position: 1rem 0; }
+            to { background-position: 0 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen">
+
+    <main class="max-w-3xl mx-auto px-6 py-20">
+        <div class="bg-black border border-gray-800 p-8 md:p-12 shadow-2xl rounded-sm">
+            
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-black uppercase italic tracking-widest mb-2">System <span class="text-dojo-red">Power Level</span></h3>
+                <div class="h-1 w-20 bg-dojo-red mx-auto"></div>
+            </div>
+
+            <div class="bg-gray-800 rounded-full h-8 w-full overflow-hidden border border-gray-700 p-1">
+                <div id="status-bar"
+                     class="progress-animate bg-dojo-red h-full rounded-full transition-all duration-500 flex items-center justify-center text-xs font-bold shadow-[0_0_10px_rgba(230,57,70,0.5)]"
+                     style="width: 0%;">
+                     0%
+                </div>
+            </div>
+
+            <div class="flex justify-center gap-6 mt-10">
+                <div class="flex flex-col items-center gap-2">
+                    <div class="slot-dot" id="slot-1"></div>
+                    <span class="text-[10px] uppercase text-gray-500 font-bold tracking-tighter">Node A</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div class="slot-dot" id="slot-2"></div>
+                    <span class="text-[10px] uppercase text-gray-500 font-bold tracking-tighter">Node B</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div class="slot-dot" id="slot-3"></div>
+                    <span class="text-[10px] uppercase text-gray-500 font-bold tracking-tighter">Node C</span>
+                </div>
+                <div class="flex flex-col items-center gap-2">
+                    <div class="slot-dot" id="slot-4"></div>
+                    <span class="text-[10px] uppercase text-gray-500 font-bold tracking-tighter">Node D</span>
+                </div>
+            </div>
+
+            <p id="status-message" class="mt-12 text-center text-gray-500 text-sm italic">
+	    	Overload detected resetting system
+	    </p>
+	    <p id="success-message" class="mt-12 text-center text-gray-500 text-sm italic">
+	    	Power Restored
+	    </p>
+
+        </div>
+    </main>
+
+</body>
+<script>
+    /**
+     * Updates the UI to reflect the current Power Level and Active Slots.
+     */
+    function updatePowerUI(percent, activeCount, overload) {
+        const statusBar = document.getElementById('status-bar');
+        const slots = document.querySelectorAll('.slot-dot');
+	const statusMessage = document.getElementById('status-message');
+	const successMessage = document.getElementById('success-message');
+
+        if (statusBar) {
+            statusBar.style.width = percent + "%";
+            statusBar.textContent = Math.round(percent) + "%";
+
+            // Overload effect for high power
+            if (percent >= 90) {
+                statusBar.classList.add('animate-pulse');
+            } else {
+                statusBar.classList.remove('animate-pulse');
+            }
+        }
+
+	slots.forEach((slot, index) => {
+        // Since index is 0-based, if activeCount is 2,
+        // nodes at index 0 and 1 will light up.
+        	if (index < activeCount) {
+            		slot.classList.add('active');
+        	} else {
+            		slot.classList.remove('active');
+        	}	
+        });
+	if (overload) {
+		statusMessage.hidden = false;	    
+	} else {
+		statusMessage.hidden = true;
+	}
+	if (percent == 100) {
+		successMessage.hidden = false;
+	} else {
+		successMessage.hidden = true;
+	}
+    }
+
+    /**
+     * Fetches fresh data from the server.
+     */
+    async function fetchPowerStatus() {
+        try {
+            // Replace this URL with the actual URL of your Django view/API
+            const response = await fetch('{% url "getProgress" %}');
+
+            if (!response.ok) throw new Error('Network response was not ok');
+
+            const data = await response.json();
+
+            // Assumes your JSON looks like: {"power": 85, "active_nodes": [1, 3]}
+            updatePowerUI(data.percentage, data.slots, data.overload);
+
+        } catch (error) {
+            console.error('Dojo System Error: Could not fetch power data', error);
+        }
+    }
+
+    // --- EXECUTION ---
+
+    // 1. Initial run on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchPowerStatus();
+
+        // 2. Set polling interval to 1 second (1000ms)
+        setInterval(fetchPowerStatus, 1000);
+    });
+</script>
+</html>
