@@ -23,39 +23,101 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <div class="flex items-center gap-4">
-			<img class="h-12 w-12 rounded-full border-2 border-dojo-red" src="{% static 'images/joesdojologo.jpg' %}" alt="JoesDojo Logo">
+                    <img class="h-12 w-12 rounded-full border-2 border-dojo-red" src="{% static 'images/joesdojologo.jpg' %}" alt="JoesDojo Logo">
                     <span class="text-2xl font-bold tracking-tighter uppercase">Joes<span class="text-dojo-red">Dojo</span></span>
                 </div>
+
+                <!-- Desktop nav -->
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-8 text-sm font-medium uppercase tracking-widest">
                         <a href="#" class="hover:text-dojo-red transition">Adventures</a>
-			<div class="relative group">
-    				<button class="flex items-center hover:text-dojo-red transition py-7 text-sm font-medium uppercase tracking-widest outline-none">
-        				Puzzles
-        				<svg class="ml-1 w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-            					<path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
-        				</svg>
-    				</button>
+                        <div class="relative group">
+                            <button class="flex items-center hover:text-dojo-red transition py-7 text-sm font-medium uppercase tracking-widest outline-none">
+                                Puzzles
+                                <svg class="ml-1 w-4 h-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                                    <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+                                </svg>
+                            </button>
 
-    				<div class="absolute left-0 w-48 bg-black border border-gray-800 rounded-b shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
-        				<div class="py-2">
-            					<a href="{% url 'powerLevel' %}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-900 hover:text-dojo-red transition">
-                					Power Level
-            					</button>
-        				</div>
-    				</div>
-			</div>
+                            <div class="absolute left-0 w-48 bg-black border border-gray-800 rounded-b shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                                <div class="py-2">
+                                    <a href="{% url 'powerLevel' %}" class="block px-4 py-2 text-sm text-gray-300 hover:bg-gray-900 hover:text-dojo-red transition">
+                                        Power Level
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                         <a href="#" class="hover:text-dojo-red transition">Resources</a>
                         <a href="#" class="bg-dojo-red text-white px-4 py-2 rounded shadow-lg hover:bg-red-700 transition">Join the Dojo</a>
                     </div>
                 </div>
+
+                <!-- Mobile hamburger button -->
+                <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-dojo-red focus:outline-none p-2" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <svg id="icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile menu panel -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-gray-800">
+            <div class="px-4 py-4 space-y-3 text-sm font-medium uppercase tracking-widest">
+                <a href="#" class="block px-3 py-2 hover:text-dojo-red transition">Adventures</a>
+
+                <!-- Mobile Puzzles dropdown -->
+                <div>
+                    <button id="mobile-puzzles-btn" class="flex items-center w-full px-3 py-2 hover:text-dojo-red transition outline-none">
+                        Puzzles
+                        <svg class="ml-1 w-4 h-4 fill-current transition-transform duration-200" id="puzzle-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+                            <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/>
+                        </svg>
+                    </button>
+                    <div id="mobile-puzzles-dropdown" class="hidden pl-6 space-y-2">
+                        <a href="{% url 'powerLevel' %}" class="block px-3 py-2 text-gray-300 hover:text-dojo-red transition">Power Level</a>
+                    </div>
+                </div>
+
+                <a href="#" class="block px-3 py-2 hover:text-dojo-red transition">Resources</a>
+                <a href="#" class="block mx-3 bg-dojo-red text-white px-4 py-2 rounded shadow-lg hover:bg-red-700 transition text-center">Join the Dojo</a>
             </div>
         </div>
     </nav>
 
+    <script>
+        // Hamburger toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        // Mobile Puzzles dropdown toggle
+        const puzzlesBtn = document.getElementById('mobile-puzzles-btn');
+        const puzzlesDropdown = document.getElementById('mobile-puzzles-dropdown');
+        const chevron = document.getElementById('puzzle-chevron');
+
+        puzzlesBtn.addEventListener('click', () => {
+            const isOpen = !puzzlesDropdown.classList.contains('hidden');
+            puzzlesDropdown.classList.toggle('hidden');
+            chevron.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+        });
+    </script>
+
     <header class="hero-gradient py-24 px-6 text-center border-b-4 border-dojo-red">
         <div class="max-w-4xl mx-auto">
-		<img src="{% static 'images/joesdojologo.jpg' %}" alt="JoesDojo" class="w-64 h-64 mx-auto mb-8 rounded-full shadow-2xl border-4 border-gray-800">
+            <img src="{% static 'images/joesdojologo.jpg' %}" alt="JoesDojo" class="w-64 h-64 mx-auto mb-8 rounded-full shadow-2xl border-4 border-gray-800">
             <h1 class="text-5xl md:text-7xl font-extrabold mb-4 uppercase italic">Master the Craft</h1>
             <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10">
                 Premium adventures, mechanical puzzles, and logic-driven tabletop arts for the modern Dungeon Master.
